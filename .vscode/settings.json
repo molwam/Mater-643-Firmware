@@ -1,0 +1,28 @@
+{
+  "oxc.lint.run": "onSave",
+  "oxc.configPath": "${workspaceFolder}/frontend/.oxlintrc.json",
+  "oxc.fmt.configPath": "${workspaceFolder}/frontend/.oxfmtrc.json",
+  "oxc.tsConfigPath": "${workspaceFolder}/frontend/tsconfig.json",
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.format.oxc": "always",
+    "source.fixAll.oxc": "always"
+  }
+}
