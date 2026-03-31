@@ -1,13 +1,13 @@
 import styled, { css } from "styled-components";
 
-import type { AppState, ChannelConfig } from "../api";
-
-import { extractApiError, postAutoConfig } from "../api";
-import { useChannelAvailability } from "../hooks/useChannelAvailability";
-import { findOtherEnabledWithSamePreamp, useChannelConflict } from "../hooks/useChannelConflict";
-import { useChannelSave } from "../hooks/useChannelSave";
-import { unitLabel, userIndex1 } from "../labels";
-import ConflictDialog, { DialogBody } from "./ConflictDialog";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, ChannelConfig } from "@/types";
+import { extractApiError } from "@/types";
+import { useChannelAvailability } from "@/hooks/useChannelAvailability";
+import { findOtherEnabledWithSamePreamp, useChannelConflict } from "@/hooks/useChannelConflict";
+import { useChannelSave } from "@/hooks/useChannelSave";
+import { unitLabel, userIndex1 } from "@/labels";
+import ConflictDialog, { DialogBody } from "@/components/ConflictDialog";
 
 const controlBase = css`
   font-family: inherit;
@@ -209,7 +209,7 @@ export default function ChannelEditor({
       return;
     }
     void (async () => {
-      const r = await postAutoConfig(channel.id);
+      const r = await backend.postAutoConfig(channel.id);
       if ("state" in r && r.state) {
         onUpdate(r.state);
         onError("");

@@ -13,6 +13,21 @@
   },
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn"
+    "react/exhaustive-deps": "warn",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^\\.\\./",
+            "message": "Use @/… instead of parent-relative imports."
+          },
+          {
+            "regex": "^\\./",
+            "message": "Use @/… instead of relative imports."
+          }
+        ]
+      }
+    ]
   }
 }

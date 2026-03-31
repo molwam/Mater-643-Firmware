@@ -1,18 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import type { AppState, Preset } from "../api";
-
-import { getPresets, getState, wsUrl } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, Preset } from "@/types";
 
 export function useAppState() {
   const [state, setState] = useState<AppState | null>(null);
   const [presets, setPresets] = useState<Preset[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const wsRef = useRef<WebSocket | null>(null);
 
   const refreshPresets = useCallback(async () => {
     try {
-      const r = await getPresets();
+      const r = await backend.getPresets();
       setPresets(r.presets ?? []);
     } catch {
       /* ignore */
@@ -22,29 +20,27 @@ export function useAppState() {
   useEffect(() => {
     let alive = true;
 
-    getState()
+    backend
+      .getState()
       .then((s) => {
         if (alive) setState(s);
       })
       .catch(() => setError("API nicht erreichbar"));
 
-    refreshPresets();
+    void refreshPresets();
 
-    const ws = new WebSocket(wsUrl());
-    wsRef.current = ws;
-    ws.onmessage = (ev) => {
-      try {
-        const msg = JSON.parse(ev.data);
-        if (msg.type === "state") setState(msg.payload as AppState);
-      } catch {
-        /* ignore */
-      }
-    };
-    ws.onerror = () => setError((e) => e ?? "WebSocket-Fehler");
+    const unsub = backend.subscribe(
+      (s) => {
+        if (alive) setState(s);
+      },
+      () => {
+        if (alive) setError((e) => e ?? "WebSocket-Fehler");
+      },
+    );
 
     return () => {
       alive = false;
-      ws.close();
+      unsub();
     };
   }, [refreshPresets]);
 

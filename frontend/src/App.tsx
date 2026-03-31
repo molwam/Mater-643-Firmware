@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
 
-import ChannelEditor from "./components/ChannelEditor";
-import DevicePanel from "./components/DevicePanel";
-import DevJackPanel from "./components/DevJackPanel";
-import InactiveChannelSection from "./components/InactiveChannelSection";
-import PresetBar from "./components/PresetBar";
-import SettingsPanel from "./components/SettingsPanel";
-import { useAppState } from "./hooks/useAppState";
-import { useInactiveChannelsMeta } from "./hooks/useInactiveChannelsMeta";
-import { userIndex1 } from "./labels";
+import ChannelEditor from "@/components/ChannelEditor";
+import DevicePanel from "@/components/DevicePanel";
+import DevJackPanel from "@/components/DevJackPanel";
+import InactiveChannelSection from "@/components/InactiveChannelSection";
+import PresetBar from "@/components/PresetBar";
+import SettingsPanel from "@/components/SettingsPanel";
+import { useAppState } from "@/hooks/useAppState";
+import { useInactiveChannelsMeta } from "@/hooks/useInactiveChannelsMeta";
+import { userIndex1 } from "@/labels";
 
 const Title = styled.h1`
   font-size: ${({ theme }) => theme.fontSize.title};

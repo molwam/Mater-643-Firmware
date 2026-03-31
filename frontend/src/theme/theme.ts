@@ -8,7 +8,7 @@ import {
   size,
   space,
   zIndex,
-} from "./tokens";
+} from "@/theme/tokens";
 
 export const appTheme = {
   color,

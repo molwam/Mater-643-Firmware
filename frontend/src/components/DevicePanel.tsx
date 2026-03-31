@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import styled, { css } from "styled-components";
 
+import { backend } from "@/backend/bootstrap";
 import type {
   AmpSlot,
   AppState,
@@ -9,12 +10,10 @@ import type {
   JackInfo,
   OhmClass,
   SpeakerSlot,
-} from "../api";
-
-import { patchAmpPowerMode, patchDevice } from "../api";
-import { useEditableName } from "../hooks/useEditableName";
-import { userIndex1 } from "../labels";
-import { jackPlugged } from "../utils";
+} from "@/types";
+import { useEditableName } from "@/hooks/useEditableName";
+import { userIndex1 } from "@/labels";
+import { jackPlugged } from "@/utils";
 
 const SectionTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSize.xl};
@@ -181,7 +180,7 @@ function ImpedanceConfirm({
 }) {
   const [sel, setSel] = useState<OhmClass>(current ?? 8);
   const confirm = async () => {
-    const r = await patchDevice(kind, slot, { ohm_class: sel, ohm_confirmed: true });
+    const r = await backend.patchDevice(kind, slot, { ohm_class: sel, ohm_confirmed: true });
     if ("state" in r) onDone(r.state);
   };
   return (
@@ -267,7 +266,7 @@ function AmpCard({
 
   const togglePower = async () => {
     const next = amp.power_mode === "auto" ? "forced_on" : "auto";
-    const r = await patchAmpPowerMode(amp.slot, next);
+    const r = await backend.patchAmpPowerMode(amp.slot, next);
     if ("state" in r) onUpdate(r.state);
   };
 

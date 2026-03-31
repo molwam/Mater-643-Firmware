@@ -1,10 +1,12 @@
-# Guitar Router (API + Daemon + SQLite)
+# Mater-643-Firmware
+
+## Guitar Router (API + Daemon + SQLite)
 
 Zwei Python-Prozesse teilen sich eine **SQLite-Datenbank** (WAL-Modus):
 
-| Komponente | Rolle |
-|------------|--------|
-| **API** (`api/main.py`) | FastAPI: REST, WebSocket, schreibt `relay_channel.desired`, Presets |
+| Komponente                    | Rolle                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| **API** (`api/main.py`)       | FastAPI: REST, WebSocket, schreibt `relay_channel.desired`, Presets            |
 | **Daemon** (`daemon/main.py`) | Liest `desired`, setzt Hardware, schreibt `applied`; aktualisiert `jack_input` |
 
 Das **Frontend** ([Vite+](https://viteplus.dev) + React, **pnpm**) spricht nur mit der API. Lokal steuert das CLI **`vp`** (global: Install über [vite.plus](https://vite.plus)); im Projekt liegt **`vite-plus`** als Dev-Dependency, die Scripts rufen `vp` auf.
@@ -104,13 +106,13 @@ Vite-Proxy ist auf `http://localhost:8000` eingestellt (`/api`, `/ws`).
 
 ## Umgebungsvariablen
 
-| Variable | Bedeutung |
-|----------|-----------|
-| `GUITAR_ROUTER_DB` | Pfad zur SQLite-Datei (Default: `/var/lib/guitar-router/state.db`) |
-| `GUITAR_ROUTER_NUM_RELAYS` / `NUM_JACKS` | Anzahl Zeilen beim Init (Default 8) |
-| `CORS_ORIGINS` | Komma-getrennt, Default `http://localhost:5173` |
-| `DAEMON_POLL_INTERVAL` | Sekunden zwischen Daemon-Zyklen (Default `0.05`) |
-| `DAEMON_SIMULATE_JACKS` | `1` = Demo-Zufallswerte für Buchsen |
+| Variable                                 | Bedeutung                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| `GUITAR_ROUTER_DB`                       | Pfad zur SQLite-Datei (Default: `/var/lib/guitar-router/state.db`) |
+| `GUITAR_ROUTER_NUM_RELAYS` / `NUM_JACKS` | Anzahl Zeilen beim Init (Default 8)                                |
+| `CORS_ORIGINS`                           | Komma-getrennt, Default `http://localhost:5173`                    |
+| `DAEMON_POLL_INTERVAL`                   | Sekunden zwischen Daemon-Zyklen (Default `0.05`)                   |
+| `DAEMON_SIMULATE_JACKS`                  | `1` = Demo-Zufallswerte für Buchsen                                |
 
 ## REST (Auszug)
 

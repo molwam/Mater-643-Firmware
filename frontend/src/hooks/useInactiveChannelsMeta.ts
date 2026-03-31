@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import type { AppState } from "../api";
+import type { AppState } from "@/types";
 
 export function useInactiveChannelsMeta(state: AppState | null) {
   const disabledSorted = useMemo(() => {

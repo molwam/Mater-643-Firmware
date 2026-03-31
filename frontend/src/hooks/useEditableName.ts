@@ -1,8 +1,7 @@
 import { useCallback, useState } from "react";
 
-import type { AppState } from "../api";
-
-import { patchDevice } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState } from "@/types";
 
 export function useEditableName(
   kind: string,
@@ -14,7 +13,7 @@ export function useEditableName(
   const [name, setName] = useState(currentName);
 
   const saveName = useCallback(async () => {
-    const r = await patchDevice(kind, slot, { name });
+    const r = await backend.patchDevice(kind, slot, { name });
     if ("state" in r) onUpdate(r.state);
     setEditing(false);
   }, [kind, slot, name, onUpdate]);

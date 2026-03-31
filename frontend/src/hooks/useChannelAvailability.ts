@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
-import type { AppState, ChannelConfig } from "../api";
+import type { AppState, ChannelConfig } from "@/types";
 
-import { jackPlugged } from "../utils";
+import { jackPlugged } from "@/utils";
 
 export function useChannelAvailability(state: AppState, channel: ChannelConfig) {
   return useMemo(() => {

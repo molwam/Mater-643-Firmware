@@ -1,9 +1,8 @@
 import { useState } from "react";
 import styled, { css } from "styled-components";
 
-import type { AppState } from "../api";
-
-import { patchTolerance } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState } from "@/types";
 
 const SectionTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSize.xl};
@@ -69,7 +68,7 @@ export default function SettingsPanel({
   const save = async () => {
     const n = parseFloat(val);
     if (isNaN(n) || n < 0 || n > 100) return;
-    const r = await patchTolerance(n);
+    const r = await backend.patchTolerance(n);
     if ("state" in r && r.state) onUpdate(r.state);
   };
 

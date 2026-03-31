@@ -1,8 +1,8 @@
 import { useCallback } from "react";
 
-import type { AppState, ChannelConfig } from "../api";
-
-import { extractApiError, putChannel } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, ChannelConfig } from "@/types";
+import { extractApiError } from "@/types";
 
 export type SaveChannel = (patch: Partial<ChannelConfig>) => Promise<void>;
 
@@ -22,7 +22,7 @@ export function useChannelSave(
         speaker_slots: channel.speaker_slots,
         ...patch,
       };
-      const r = await putChannel(channel.id, body);
+      const r = await backend.putChannel(channel.id, body);
       if ("state" in r && r.state) {
         onUpdate(r.state);
         onError("");

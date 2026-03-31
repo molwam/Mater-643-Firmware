@@ -1,4 +1,4 @@
-import type { JackInfo } from "./api";
+import type { JackInfo } from "@/types";
 
 export function jackPlugged(jacks: JackInfo[], kind: string, slot: number, type: string): boolean {
   return jacks.some(

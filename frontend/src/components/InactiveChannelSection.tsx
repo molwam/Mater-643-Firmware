@@ -1,8 +1,8 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import styled from "styled-components";
 
-import { getAutoConfigPossible } from "../api";
-import { userIndex1 } from "../labels";
+import { backend } from "@/backend/bootstrap";
+import { userIndex1 } from "@/labels";
 
 const InactiveChannels = styled.div`
   margin-top: ${({ theme }) => theme.space[12]};
@@ -74,7 +74,8 @@ export default function InactiveChannelSection({
     }
     let cancelled = false;
     setAutoConfigPossible(null);
-    void getAutoConfigPossible(firstInactiveId)
+    void backend
+      .getAutoConfigPossible(firstInactiveId)
       .then((r) => {
         if (!cancelled && r && typeof r === "object" && "possible" in r) {
           setAutoConfigPossible((r as { possible: boolean }).possible);

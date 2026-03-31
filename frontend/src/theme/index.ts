@@ -1,6 +1,6 @@
-export { appTheme } from "./theme";
-export type { AppTheme } from "./theme";
-export { GlobalStyle } from "./GlobalStyle";
+export { appTheme } from "@/theme/theme";
+export type { AppTheme } from "@/theme/theme";
+export { GlobalStyle } from "@/theme/GlobalStyle";
 export {
   color,
   fontFamily,
@@ -11,4 +11,4 @@ export {
   size,
   space,
   zIndex,
-} from "./tokens";
+} from "@/theme/tokens";

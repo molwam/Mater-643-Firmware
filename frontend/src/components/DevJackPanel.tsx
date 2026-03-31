@@ -1,9 +1,8 @@
 import styled, { css } from "styled-components";
 
-import type { AppState, JackInfo } from "../api";
-
-import { devPlugJack } from "../api";
-import { formatJackIdForDisplay } from "../labels";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, JackInfo } from "@/types";
+import { formatJackIdForDisplay } from "@/labels";
 
 const SectionTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSize.xl};
@@ -77,7 +76,7 @@ export default function DevJackPanel({
   onUpdate: (s: AppState) => void;
 }) {
   const toggle = async (j: JackInfo) => {
-    const r = await devPlugJack(j.id, !j.plugged);
+    const r = await backend.devPlugJack(j.id, !j.plugged);
     if ("state" in r && r.state) onUpdate(r.state);
   };
 

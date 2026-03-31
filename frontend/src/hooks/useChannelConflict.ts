@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 
-import type { AppState, ChannelConfig } from "../api";
-import type { SaveChannel } from "./useChannelSave";
-
-import { channelPutBody, extractApiError, putChannel, swapAmpRole, swapExtFxLoop } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, ChannelConfig } from "@/types";
+import { channelPutBody, extractApiError } from "@/types";
+import type { SaveChannel } from "@/hooks/useChannelSave";
 
 export function findOtherEnabledWithSamePreamp(
   state: AppState,
@@ -123,7 +123,7 @@ export function useChannelConflict(
     const finishUnified = pendingUnifiedFromSplit;
     setAmpConflict(null);
 
-    const r = await swapAmpRole({
+    const r = await backend.swapAmpRole({
       mine_channel_id: channel.id,
       other_channel_id: other.id,
       role,
@@ -149,7 +149,7 @@ export function useChannelConflict(
     const { other, selectedAmpSlot, role } = ampConflict;
     const finishUnified = pendingUnifiedFromSplit;
     setAmpConflict(null);
-    const r1 = await putChannel(other.id, { ...channelPutBody(other), enabled: false });
+    const r1 = await backend.putChannel(other.id, { ...channelPutBody(other), enabled: false });
     if (!("state" in r1) || !r1.state) {
       setAmpConflict({ role, selectedAmpSlot, other });
       if (finishUnified) setPendingUnifiedFromSplit(true);
@@ -161,7 +161,7 @@ export function useChannelConflict(
       role === "preamp"
         ? { preamp_amp_slot: selectedAmpSlot }
         : { poweramp_amp_slot: selectedAmpSlot };
-    const r2 = await putChannel(meNow.id, { ...channelPutBody(meNow), ...patch });
+    const r2 = await backend.putChannel(meNow.id, { ...channelPutBody(meNow), ...patch });
     if ("state" in r2 && r2.state) {
       onUpdate(r2.state);
       onError("");
@@ -195,7 +195,7 @@ export function useChannelConflict(
     const { selectedExtFxSlot, other } = extFxConflict;
     setExtFxConflict(null);
 
-    const r = await swapExtFxLoop({
+    const r = await backend.swapExtFxLoop({
       mine_channel_id: channel.id,
       other_channel_id: other.id,
       selected_ext_fx_loop_slot: selectedExtFxSlot,
@@ -213,12 +213,12 @@ export function useChannelConflict(
     const { selectedExtFxSlot, other } = extFxConflict;
     setExtFxConflict(null);
 
-    const r1 = await putChannel(other.id, { ...channelPutBody(other), enabled: false });
+    const r1 = await backend.putChannel(other.id, { ...channelPutBody(other), enabled: false });
     if (!("state" in r1) || !r1.state) return;
     onUpdate(r1.state);
 
     const meNow = r1.state.channels.find((c) => c.id === channel.id)!;
-    const r2 = await putChannel(meNow.id, {
+    const r2 = await backend.putChannel(meNow.id, {
       ...channelPutBody(meNow),
       ext_fx_loop_slot: selectedExtFxSlot,
     });

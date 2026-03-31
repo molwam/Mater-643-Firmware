@@ -1,9 +1,8 @@
 import { useState } from "react";
 import styled, { css } from "styled-components";
 
-import type { AppState, Preset } from "../api";
-
-import { applyPreset, createPreset, deletePreset } from "../api";
+import { backend } from "@/backend/bootstrap";
+import type { AppState, Preset } from "@/types";
 
 const SectionTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSize.xl};
@@ -93,18 +92,20 @@ export default function PresetBar({
   const save = async () => {
     const n = name.trim();
     if (!n) return;
-    await createPreset(n);
-    setName("");
-    onRefresh();
+    const r = await backend.createPreset(n);
+    if ("ok" in r && r.ok) {
+      setName("");
+      onRefresh();
+    }
   };
 
   const apply = async (id: number) => {
-    const r = await applyPreset(id);
+    const r = await backend.applyPreset(id);
     if ("state" in r && r.state) onUpdate(r.state);
   };
 
   const remove = async (id: number) => {
-    await deletePreset(id);
+    await backend.deletePreset(id);
     onRefresh();
   };
 
